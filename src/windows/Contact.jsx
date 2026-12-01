@@ -12,7 +12,7 @@ const Contact = () => {
         </div>
 
         <div className="p-5 space-y-5">
-            <img src="/images/adrian.jpg" alt="Adrian"
+            <img src="/images/abir.jpg" alt="Abir"
             className='w-20 rounded-full' 
             />
 
