@@ -1,4 +1,10 @@
-const API_BASE_URL = (import.meta.env.VITE_API_URL || '/api').replace(/\/$/, '');
+const resolveApiBaseUrl = () => {
+  const raw = (import.meta.env.VITE_API_URL || '/api').trim().replace(/\/+$/, '');
+  if (raw === '/api' || raw.endsWith('/api')) return raw;
+  return `${raw}/api`;
+};
+
+const API_BASE_URL = resolveApiBaseUrl();
 const TOKEN_STORAGE_KEY = 'portfolio_admin_jwt';
 
 export function getStoredToken() {
