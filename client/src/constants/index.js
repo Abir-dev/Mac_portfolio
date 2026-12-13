@@ -34,6 +34,8 @@ const navIcons = [
   {
     id: 4,
     img: "/icons/mode.svg",
+    type: "controlCenter",
+    label: "Control Center",
   },
 ];
 
@@ -202,7 +204,7 @@ const gallery = [
   },
   {
     id: 4,
-    img: "/images/gal4.png",
+    img: "/images/gal4.jpeg",
   },
 ];
 
@@ -225,61 +227,61 @@ const WORK_LOCATION = {
   kind: "folder",
   children: [
     // ▶ Project 1
-    
-{
-  id: 5,
-  name: "ConstructFlow ERP",
-  icon: "/images/folder.png",
-  kind: "folder",
-  position: "top-10 left-5",
-  windowPosition: "top-[5vh] left-5",
-  children: [
-    {
-      id: 1,
-      name: "ConstructFlow ERP Project.txt",
-      icon: "/images/txt.png",
-      kind: "file",
-      fileType: "txt",
-      position: "top-5 left-10",
-      description: [
-        "ConstructFlow is a modern, full-featured Construction ERP platform designed to simplify and streamline construction project management.",
-        "It brings essential business operations together, including project management, site operations, inventory, procurement, vendor management, accounts, HR, and more.",
-        "Built to make construction workflows faster, smarter, and more organized, ConstructFlow provides a centralized platform for managing projects efficiently.",
-        "The application uses React, TypeScript, PostgreSQL, Prisma ORM, and AWS services including S3 and RDS.",
-        "Want to explore the application? Use the demo credentials below to experience the platform.",
-        "Demo Username: admin@constructflow.com",
-        "Demo Password: password"
-      ],
-    },
-    {
-      id: 2,
-      name: "ConstructFlow ERP",
-      icon: "/images/safari.png",
-      kind: "file",
-      fileType: "url",
-      href: "https://final-erp-kappa.vercel.app/",
-      position: "top-10 right-20",
-    },
-    {
-      id: 4,
-      name: "constructflow.png",
-      icon: "/images/image.png",
-      kind: "file",
-      fileType: "img",
-      position: "top-52 right-80",
-      imageUrl: "/images/project-1.png",
-    },
+
     {
       id: 5,
-      name: "Design.fig",
-      icon: "/images/plain.png",
-      kind: "file",
-      fileType: "fig",
-      href: "YOUR_DESIGN_URL",
-      position: "top-60 right-20",
+      name: "ConstructFlow ERP",
+      icon: "/images/folder.png",
+      kind: "folder",
+      position: "top-10 left-5",
+      windowPosition: "top-[5vh] left-5",
+      children: [
+        {
+          id: 1,
+          name: "ConstructFlow ERP Project.txt",
+          icon: "/images/txt.png",
+          kind: "file",
+          fileType: "txt",
+          position: "top-5 left-10",
+          description: [
+            "ConstructFlow is a modern, full-featured Construction ERP platform designed to simplify and streamline construction project management.",
+            "It brings essential business operations together, including project management, site operations, inventory, procurement, vendor management, accounts, HR, and more.",
+            "Built to make construction workflows faster, smarter, and more organized, ConstructFlow provides a centralized platform for managing projects efficiently.",
+            "The application uses React, TypeScript, PostgreSQL, Prisma ORM, and AWS services including S3 and RDS.",
+            "Want to explore the application? Use the demo credentials below to experience the platform.",
+            "Demo Username: admin@constructflow.com",
+            "Demo Password: password"
+          ],
+        },
+        {
+          id: 2,
+          name: "ConstructFlow ERP",
+          icon: "/images/safari.png",
+          kind: "file",
+          fileType: "url",
+          href: "https://final-erp-kappa.vercel.app/",
+          position: "top-10 right-20",
+        },
+        {
+          id: 4,
+          name: "constructflow.png",
+          icon: "/images/image.png",
+          kind: "file",
+          fileType: "img",
+          position: "top-52 right-80",
+          imageUrl: "/images/project-1.png",
+        },
+        {
+          id: 5,
+          name: "Design.fig",
+          icon: "/images/plain.png",
+          kind: "file",
+          fileType: "fig",
+          href: "YOUR_DESIGN_URL",
+          position: "top-60 right-20",
+        },
+      ],
     },
-  ],
-},
 
 
     // ▶ Project 2

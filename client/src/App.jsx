@@ -3,6 +3,7 @@ import AdminPage from '#pages/AdminPage';
 import useAuthStore from '#store/auth';
 import useLocationStore from '#store/location';
 import useRouterStore from '#store/router';
+import '#store/theme';
 import { Contact, Finder, Image, Photo, Resume, Safari, Terminal, Text } from '#windows';
 import gsap from 'gsap';
 import { Draggable } from 'gsap/all';

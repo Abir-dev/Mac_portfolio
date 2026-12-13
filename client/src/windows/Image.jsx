@@ -17,9 +17,9 @@ const Image = () => {
         <p>{name}</p>
       </div>
 
-      <div className="p-5 bg-white">
+      <div className="p-5 bg-white dark:bg-[#1c1c1e]">
         {imageUrl ? (
-          <img src={imageUrl} alt={name} 
+          <img src={imageUrl} alt={name}
             className="w-full h-auto max-h-[70vh] object-contain rounded"
           />
         ) : null}

@@ -1,7 +1,8 @@
-import Navbar from '#components/Navbar'
-import Welcome from '#components/Welcome'
-import Dock from '#components/Dock'
-import WindowControls from '#components/WindowControls'
-import Home from "#components/Home"
+import ControlCenter from '#components/ControlCenter';
+import Dock from '#components/Dock';
+import Home from '#components/Home';
+import Navbar from '#components/Navbar';
+import Welcome from '#components/Welcome';
+import WindowControls from '#components/WindowControls';
 
-export { Navbar, Welcome, Dock, WindowControls, Home}
+export { ControlCenter, Navbar, Welcome, Dock, WindowControls, Home };

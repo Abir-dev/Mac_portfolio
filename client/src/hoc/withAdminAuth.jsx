@@ -15,7 +15,7 @@ const withAdminAuth = (ProtectedComponent, LoginComponent) => {
 
     if (isCheckingAuth) {
       return (
-        <div className="flex flex-col items-center justify-center p-12 bg-white text-gray-600 gap-3">
+        <div className="flex flex-col items-center justify-center p-12 bg-white dark:bg-[#1c1c1e] text-gray-600 dark:text-neutral-300 gap-3">
           <Loader2 className="size-6 animate-spin text-blue-500" />
           <p className="text-sm font-medium">Verifying admin session...</p>
         </div>
@@ -29,9 +29,8 @@ const withAdminAuth = (ProtectedComponent, LoginComponent) => {
     return <ProtectedView {...props} user={user} onLogout={logout} />;
   };
 
-  AuthGuarded.displayName = `withAdminAuth(${
-    ProtectedView.displayName || ProtectedView.name || 'Component'
-  })`;
+  AuthGuarded.displayName = `withAdminAuth(${ProtectedView.displayName || ProtectedView.name || 'Component'
+    })`;
 
   return AuthGuarded;
 };

@@ -66,6 +66,9 @@ const EMPTY_FORM = {
   isPublished: true,
 };
 
+const INPUT_CLASS =
+  'w-full rounded-lg border border-gray-300 dark:border-white/15 bg-white dark:bg-[#2c2c2e] px-3 py-1.5 text-sm text-gray-900 dark:text-neutral-100 placeholder:text-gray-400 dark:placeholder:text-neutral-500 focus:border-blue-500 focus:outline-none';
+
 const AdminLogin = ({ healthStatus }) => {
   const { login, isSubmitting, error, clearError } = useAuthStore();
   const { navigate } = useRouterStore();
@@ -85,21 +88,23 @@ const AdminLogin = ({ healthStatus }) => {
     <>
       <div id="window-header">
         <WindowControls target="admin" />
-        <h2 className="font-bold text-sm text-center flex-1 text-gray-700">
+        <h2 className="font-bold text-sm text-center flex-1 text-gray-700 dark:text-neutral-200">
           macOS Admin Sign In
         </h2>
       </div>
 
-      <div className="p-7 bg-white space-y-5 w-[min(92vw,27rem)] select-text">
+      <div className="p-7 bg-white dark:bg-[#1c1c1e] space-y-5 w-[min(92vw,27rem)] select-text">
         <div className="flex flex-col items-center text-center gap-2.5">
           <img
             src="/images/abir.jpg"
             alt="Admin Avatar"
-            className="size-16 rounded-full object-cover ring-4 ring-gray-100 shadow-sm"
+            className="size-16 rounded-full object-cover ring-4 ring-gray-100 dark:ring-white/10 shadow-sm"
           />
           <div>
-            <h3 className="text-lg font-semibold text-gray-900">Portfolio Admin</h3>
-            <p className="text-xs text-gray-500 mt-0.5">
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-neutral-100">
+              Portfolio Admin
+            </h3>
+            <p className="text-xs text-gray-500 dark:text-neutral-400 mt-0.5">
               Authenticate via Express + JWT to manage Neon PostgreSQL projects.
             </p>
           </div>
@@ -107,9 +112,12 @@ const AdminLogin = ({ healthStatus }) => {
             <span
               className={clsx(
                 'inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-medium',
-                healthStatus.status === 'ok' && 'bg-emerald-50 text-emerald-700',
-                healthStatus.status === 'checking' && 'bg-amber-50 text-amber-700',
-                healthStatus.status === 'error' && 'bg-red-50 text-red-700'
+                healthStatus.status === 'ok' &&
+                  'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300',
+                healthStatus.status === 'checking' &&
+                  'bg-amber-50 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300',
+                healthStatus.status === 'error' &&
+                  'bg-red-50 text-red-700 dark:bg-red-500/20 dark:text-red-300'
               )}
             >
               <span
@@ -126,14 +134,17 @@ const AdminLogin = ({ healthStatus }) => {
         </div>
 
         {error && (
-          <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
+          <div className="rounded-lg border border-red-200 dark:border-red-500/30 bg-red-50 dark:bg-red-500/15 px-3 py-2 text-xs text-red-700 dark:text-red-300">
             {error}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-3.5">
           <div className="space-y-1">
-            <label className="block text-xs font-medium text-gray-700" htmlFor="admin-email">
+            <label
+              className="block text-xs font-medium text-gray-700 dark:text-neutral-300"
+              htmlFor="admin-email"
+            >
               Admin Email
             </label>
             <input
@@ -146,12 +157,15 @@ const AdminLogin = ({ healthStatus }) => {
                 setEmail(e.target.value);
               }}
               placeholder="admin@abirportfolio.com"
-              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
+              className={`${INPUT_CLASS} py-2 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-500/20`}
             />
           </div>
 
           <div className="space-y-1">
-            <label className="block text-xs font-medium text-gray-700" htmlFor="admin-password">
+            <label
+              className="block text-xs font-medium text-gray-700 dark:text-neutral-300"
+              htmlFor="admin-password"
+            >
               Password
             </label>
             <input
@@ -164,7 +178,7 @@ const AdminLogin = ({ healthStatus }) => {
                 setPassword(e.target.value);
               }}
               placeholder="Enter admin password"
-              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
+              className={`${INPUT_CLASS} py-2 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-500/20`}
             />
           </div>
 
@@ -187,7 +201,7 @@ const AdminLogin = ({ healthStatus }) => {
         <button
           type="button"
           onClick={() => navigate('/')}
-          className="w-full flex items-center justify-center gap-1.5 text-xs text-gray-500 hover:text-gray-800 cursor-pointer pt-1"
+          className="w-full flex items-center justify-center gap-1.5 text-xs text-gray-500 dark:text-neutral-400 hover:text-gray-800 dark:hover:text-neutral-200 cursor-pointer pt-1"
         >
           <ArrowLeft className="size-3.5" />
           Return to Portfolio Desktop
@@ -440,15 +454,17 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
     <>
       <div id="window-header">
         <WindowControls target="admin" />
-        <h2 className="font-bold text-sm text-gray-700">
+        <h2 className="font-bold text-sm text-gray-700 dark:text-neutral-200">
           System Settings — Portfolio Admin
         </h2>
         <div className="flex items-center gap-2">
-          <span className="text-xs text-gray-500 hidden sm:inline">{user?.email}</span>
+          <span className="text-xs text-gray-500 dark:text-neutral-400 hidden sm:inline">
+            {user?.email}
+          </span>
           <button
             type="button"
             onClick={onLogout}
-            className="flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-gray-600 hover:bg-gray-200 cursor-pointer"
+            className="flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-gray-600 dark:text-neutral-300 hover:bg-gray-200 dark:hover:bg-white/10 cursor-pointer"
             title="Sign out"
           >
             <LogOut className="size-3.5" />
@@ -457,10 +473,9 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
         </div>
       </div>
 
-      <div className="bg-white flex flex-col w-[min(94vw,62rem)] h-[76vh] overflow-hidden select-text">
+      <div className="bg-white dark:bg-[#1c1c1e] text-gray-900 dark:text-neutral-100 flex flex-col w-[min(94vw,62rem)] h-[76vh] overflow-hidden select-text">
         <div className="flex flex-1 min-h-0 flex-col md:flex-row">
-          {/* macOS Finder-style Sidebar */}
-          <aside className="md:w-56 shrink-0 bg-gray-50 border-b md:border-b-0 md:border-r border-gray-200 p-4 flex flex-col justify-between gap-4">
+          <aside className="md:w-56 shrink-0 bg-gray-50 dark:bg-[#252528] border-b md:border-b-0 md:border-r border-gray-200 dark:border-white/10 p-4 flex flex-col justify-between gap-4">
             <div className="space-y-4">
               <div className="flex items-center gap-2.5 px-1">
                 <img
@@ -469,15 +484,17 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
                   className="size-9 rounded-full object-cover"
                 />
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold text-gray-900 truncate">
+                  <p className="text-xs font-semibold text-gray-900 dark:text-neutral-100 truncate">
                     {user?.name || 'Admin'}
                   </p>
-                  <p className="text-[11px] text-gray-500 truncate">{user?.email}</p>
+                  <p className="text-[11px] text-gray-500 dark:text-neutral-400 truncate">
+                    {user?.email}
+                  </p>
                 </div>
               </div>
 
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-400 px-2 mb-1.5">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-400 dark:text-neutral-400 px-2 mb-1.5">
                   Console
                 </p>
                 <ul className="space-y-1">
@@ -488,15 +505,15 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
                       className={clsx(
                         'w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-medium cursor-pointer transition-colors',
                         activeTab === 'projects'
-                          ? 'bg-blue-100 text-blue-700'
-                          : 'text-gray-700 hover:bg-gray-200/70'
+                          ? 'bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300'
+                          : 'text-gray-700 dark:text-neutral-300 hover:bg-gray-200/70 dark:hover:bg-white/10'
                       )}
                     >
                       <span className="flex items-center gap-2">
                         <FolderKanban className="size-4" />
                         Projects
                       </span>
-                      <span className="rounded-full bg-white px-1.5 py-0.5 text-[10px] font-semibold text-gray-700">
+                      <span className="rounded-full bg-white dark:bg-white/10 px-1.5 py-0.5 text-[10px] font-semibold text-gray-700 dark:text-neutral-200">
                         {stats.total}
                       </span>
                     </button>
@@ -508,8 +525,8 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
                       className={clsx(
                         'w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-xs font-medium cursor-pointer transition-colors',
                         activeTab === 'editor'
-                          ? 'bg-blue-100 text-blue-700'
-                          : 'text-gray-700 hover:bg-gray-200/70'
+                          ? 'bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300'
+                          : 'text-gray-700 dark:text-neutral-300 hover:bg-gray-200/70 dark:hover:bg-white/10'
                       )}
                     >
                       <FolderPlus className="size-4" />
@@ -526,8 +543,8 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
                       className={clsx(
                         'w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-xs font-medium cursor-pointer transition-colors',
                         activeTab === 'security'
-                          ? 'bg-blue-100 text-blue-700'
-                          : 'text-gray-700 hover:bg-gray-200/70'
+                          ? 'bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300'
+                          : 'text-gray-700 dark:text-neutral-300 hover:bg-gray-200/70 dark:hover:bg-white/10'
                       )}
                     >
                       <KeyRound className="size-4" />
@@ -544,8 +561,8 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
                       className={clsx(
                         'w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-xs font-medium cursor-pointer transition-colors',
                         activeTab === 'tester'
-                          ? 'bg-blue-100 text-blue-700'
-                          : 'text-gray-700 hover:bg-gray-200/70'
+                          ? 'bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300'
+                          : 'text-gray-700 dark:text-neutral-300 hover:bg-gray-200/70 dark:hover:bg-white/10'
                       )}
                     >
                       <Activity className="size-4" />
@@ -556,36 +573,42 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
               </div>
             </div>
 
-            {/* Stats Card */}
-            <div className="hidden md:grid grid-cols-2 gap-2 rounded-xl bg-white border border-gray-200 p-3 text-center">
+            <div className="hidden md:grid grid-cols-2 gap-2 rounded-xl bg-white dark:bg-[#1c1c1e] border border-gray-200 dark:border-white/10 p-3 text-center">
               <div>
-                <p className="text-base font-bold text-gray-900">{stats.published}</p>
-                <p className="text-[10px] text-gray-500">Published</p>
+                <p className="text-base font-bold text-gray-900 dark:text-neutral-100">
+                  {stats.published}
+                </p>
+                <p className="text-[10px] text-gray-500 dark:text-neutral-400">Published</p>
               </div>
               <div>
-                <p className="text-base font-bold text-amber-600">{stats.drafts}</p>
-                <p className="text-[10px] text-gray-500">Drafts</p>
+                <p className="text-base font-bold text-amber-600 dark:text-amber-400">
+                  {stats.drafts}
+                </p>
+                <p className="text-[10px] text-gray-500 dark:text-neutral-400">Drafts</p>
               </div>
               <div>
-                <p className="text-base font-bold text-blue-600">{stats.featured}</p>
-                <p className="text-[10px] text-gray-500">Featured</p>
+                <p className="text-base font-bold text-blue-600 dark:text-blue-400">
+                  {stats.featured}
+                </p>
+                <p className="text-[10px] text-gray-500 dark:text-neutral-400">Featured</p>
               </div>
               <div>
-                <p className="text-base font-bold text-gray-700">{stats.total}</p>
-                <p className="text-[10px] text-gray-500">Total</p>
+                <p className="text-base font-bold text-gray-700 dark:text-neutral-300">
+                  {stats.total}
+                </p>
+                <p className="text-[10px] text-gray-500 dark:text-neutral-400">Total</p>
               </div>
             </div>
           </aside>
 
-          {/* Main Content Area */}
           <div className="flex-1 min-w-0 overflow-y-auto p-5 space-y-4">
             {feedback.message && (
               <div
                 className={clsx(
                   'flex items-center justify-between gap-2 rounded-lg px-3.5 py-2.5 text-xs border',
                   feedback.type === 'success'
-                    ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
-                    : 'bg-red-50 border-red-200 text-red-700'
+                    ? 'bg-emerald-50 border-emerald-200 text-emerald-700 dark:bg-emerald-500/15 dark:border-emerald-500/30 dark:text-emerald-300'
+                    : 'bg-red-50 border-red-200 text-red-700 dark:bg-red-500/15 dark:border-red-500/30 dark:text-red-300'
                 )}
               >
                 <div className="flex items-center gap-2">
@@ -602,13 +625,14 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
               </div>
             )}
 
-            {/* TAB 1: PROJECTS LIST */}
             {activeTab === 'projects' && (
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <h3 className="text-base font-semibold text-gray-900">Portfolio Projects</h3>
-                    <p className="text-xs text-gray-500">
+                    <h3 className="text-base font-semibold text-gray-900 dark:text-neutral-100">
+                      Portfolio Projects
+                    </h3>
+                    <p className="text-xs text-gray-500 dark:text-neutral-400">
                       Published projects appear live on your macOS Desktop and inside Finder.
                     </p>
                   </div>
@@ -616,7 +640,7 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
                     <button
                       type="button"
                       onClick={loadAdminProjects}
-                      className="flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50 cursor-pointer"
+                      className="flex items-center gap-1.5 rounded-lg border border-gray-200 dark:border-white/15 px-3 py-1.5 text-xs font-medium text-gray-700 dark:text-neutral-200 hover:bg-gray-50 dark:hover:bg-white/10 cursor-pointer"
                     >
                       <RefreshCw className={clsx('size-3.5', isLoadingList && 'animate-spin')} />
                       Refresh
@@ -632,7 +656,6 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
                   </div>
                 </div>
 
-                {/* Search & Filter Bar */}
                 <div className="flex flex-wrap items-center gap-2.5">
                   <div className="relative flex-1 min-w-[200px]">
                     <Search className="size-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -641,10 +664,10 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Search by title, summary, or tech stack..."
-                      className="w-full rounded-lg border border-gray-200 pl-8 pr-3 py-1.5 text-xs text-gray-900 focus:border-blue-500 focus:outline-none"
+                      className="w-full rounded-lg border border-gray-200 dark:border-white/15 bg-white dark:bg-[#2c2c2e] pl-8 pr-3 py-1.5 text-xs text-gray-900 dark:text-neutral-100 placeholder:text-gray-400 dark:placeholder:text-neutral-500 focus:border-blue-500 focus:outline-none"
                     />
                   </div>
-                  <div className="flex items-center rounded-lg bg-gray-100 p-0.5 text-xs">
+                  <div className="flex items-center rounded-lg bg-gray-100 dark:bg-white/10 p-0.5 text-xs">
                     {[
                       { id: 'all', label: 'All' },
                       { id: 'published', label: 'Published' },
@@ -657,8 +680,8 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
                         className={clsx(
                           'px-2.5 py-1 rounded-md font-medium cursor-pointer transition-colors',
                           statusFilter === tab.id
-                            ? 'bg-white text-gray-900 shadow-xs'
-                            : 'text-gray-600 hover:text-gray-900'
+                            ? 'bg-white dark:bg-[#1c1c1e] text-gray-900 dark:text-neutral-100 shadow-xs'
+                            : 'text-gray-600 dark:text-neutral-400 hover:text-gray-900 dark:hover:text-neutral-200'
                         )}
                       >
                         {tab.label}
@@ -667,16 +690,17 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
                   </div>
                 </div>
 
-                {/* Project Cards */}
                 {isLoadingList ? (
                   <div className="flex items-center justify-center py-12 text-gray-400 text-xs gap-2">
                     <Loader2 className="size-4 animate-spin" />
                     Loading projects from Neon DB...
                   </div>
                 ) : filteredProjects.length === 0 ? (
-                  <div className="rounded-xl border border-dashed border-gray-300 p-8 text-center space-y-2">
-                    <p className="text-sm font-medium text-gray-700">No matching projects found</p>
-                    <p className="text-xs text-gray-500">
+                  <div className="rounded-xl border border-dashed border-gray-300 dark:border-white/15 p-8 text-center space-y-2">
+                    <p className="text-sm font-medium text-gray-700 dark:text-neutral-200">
+                      No matching projects found
+                    </p>
+                    <p className="text-xs text-gray-500 dark:text-neutral-400">
                       Create a new project or adjust your search/filter.
                     </p>
                   </div>
@@ -685,38 +709,38 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
                     {filteredProjects.map((project) => (
                       <div
                         key={project.id}
-                        className="rounded-xl border border-gray-200 p-3.5 hover:border-gray-300 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                        className="rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-[#252528] p-3.5 hover:border-gray-300 dark:hover:border-white/20 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                       >
                         <div className="flex items-start gap-3 min-w-0">
                           <img
                             src={project.imageUrl || '/images/folder.png'}
                             alt={project.title}
-                            className="size-12 rounded-lg object-cover bg-gray-100 border border-gray-200 shrink-0"
+                            className="size-12 rounded-lg object-cover bg-gray-100 dark:bg-neutral-800 border border-gray-200 dark:border-white/10 shrink-0"
                           />
                           <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-2">
-                              <h4 className="text-sm font-semibold text-gray-900 truncate">
+                              <h4 className="text-sm font-semibold text-gray-900 dark:text-neutral-100 truncate">
                                 {project.title}
                               </h4>
                               <span
                                 className={clsx(
                                   'text-[10px] px-1.5 py-0.5 rounded font-medium',
                                   project.isPublished
-                                    ? 'bg-emerald-100 text-emerald-700'
-                                    : 'bg-amber-100 text-amber-700'
+                                    ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300'
+                                    : 'bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300'
                                 )}
                               >
                                 {project.isPublished ? 'Published' : 'Draft'}
                               </span>
                               {project.featured && (
-                                <span className="text-[10px] px-1.5 py-0.5 rounded font-medium bg-blue-100 text-blue-700 inline-flex items-center gap-0.5">
+                                <span className="text-[10px] px-1.5 py-0.5 rounded font-medium bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300 inline-flex items-center gap-0.5">
                                   <Sparkles className="size-2.5" />
                                   Featured
                                 </span>
                               )}
                             </div>
                             {project.summary && (
-                              <p className="text-xs text-gray-600 line-clamp-1 mt-0.5">
+                              <p className="text-xs text-gray-600 dark:text-neutral-400 line-clamp-1 mt-0.5">
                                 {project.summary}
                               </p>
                             )}
@@ -725,7 +749,7 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
                                 {project.techStack.slice(0, 5).map((tech) => (
                                   <span
                                     key={tech}
-                                    className="rounded bg-gray-100 px-1.5 py-0.5 text-[10px] text-gray-600"
+                                    className="rounded bg-gray-100 dark:bg-white/10 px-1.5 py-0.5 text-[10px] text-gray-600 dark:text-neutral-300"
                                   >
                                     {tech}
                                   </span>
@@ -741,7 +765,7 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
                               href={project.liveUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="p-1.5 rounded-lg hover:bg-gray-100 text-gray-500"
+                              className="p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-white/10 text-gray-500 dark:text-neutral-400"
                               title="Open Live URL"
                             >
                               <ExternalLink className="size-4" />
@@ -751,8 +775,10 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
                             type="button"
                             onClick={() => handleQuickToggle(project, 'featured')}
                             className={clsx(
-                              'p-1.5 rounded-lg hover:bg-gray-100 cursor-pointer',
-                              project.featured ? 'text-amber-500' : 'text-gray-400'
+                              'p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-white/10 cursor-pointer',
+                              project.featured
+                                ? 'text-amber-500'
+                                : 'text-gray-400 dark:text-neutral-500'
                             )}
                             title={project.featured ? 'Unfeature' : 'Mark as Featured'}
                           >
@@ -761,19 +787,19 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
                           <button
                             type="button"
                             onClick={() => handleQuickToggle(project, 'isPublished')}
-                            className="p-1.5 rounded-lg hover:bg-gray-100 text-gray-600 cursor-pointer"
+                            className="p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-white/10 text-gray-600 dark:text-neutral-300 cursor-pointer"
                             title={project.isPublished ? 'Move to Draft' : 'Publish'}
                           >
                             {project.isPublished ? (
-                              <Eye className="size-4 text-emerald-600" />
+                              <Eye className="size-4 text-emerald-600 dark:text-emerald-400" />
                             ) : (
-                              <EyeOff className="size-4 text-amber-600" />
+                              <EyeOff className="size-4 text-amber-600 dark:text-amber-400" />
                             )}
                           </button>
                           <button
                             type="button"
                             onClick={() => handleEdit(project)}
-                            className="p-1.5 rounded-lg hover:bg-blue-50 text-blue-600 cursor-pointer"
+                            className="p-1.5 rounded-lg hover:bg-blue-50 dark:hover:bg-blue-500/20 text-blue-600 dark:text-blue-400 cursor-pointer"
                             title="Edit Project"
                           >
                             <Pencil className="size-4" />
@@ -781,7 +807,7 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
                           <button
                             type="button"
                             onClick={() => handleDelete(project)}
-                            className="p-1.5 rounded-lg hover:bg-red-50 text-red-600 cursor-pointer"
+                            className="p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-500/20 text-red-600 dark:text-red-400 cursor-pointer"
                             title="Delete Project"
                           >
                             <Trash2 className="size-4" />
@@ -794,17 +820,18 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
               </div>
             )}
 
-            {/* TAB 2: ADD / EDIT PROJECT FORM */}
             {activeTab === 'editor' && (
               <form onSubmit={handleSubmitProject} className="space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="text-base font-semibold text-gray-900">
+                    <h3 className="text-base font-semibold text-gray-900 dark:text-neutral-100">
                       {editingId ? 'Edit Project' : 'Create New Project'}
                     </h3>
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-gray-500 dark:text-neutral-400">
                       Saved directly to Neon PostgreSQL via{' '}
-                      <code>{editingId ? `PATCH /api/projects/${editingId}` : 'POST /api/projects'}</code>
+                      <code>
+                        {editingId ? `PATCH /api/projects/${editingId}` : 'POST /api/projects'}
+                      </code>
                     </p>
                   </div>
                   <button
@@ -813,7 +840,7 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
                       resetForm();
                       setActiveTab('projects');
                     }}
-                    className="text-xs text-gray-600 hover:text-gray-900 cursor-pointer"
+                    className="text-xs text-gray-600 dark:text-neutral-400 hover:text-gray-900 dark:hover:text-neutral-200 cursor-pointer"
                   >
                     Back to list
                   </button>
@@ -821,7 +848,7 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div className="space-y-1">
-                    <label className="block text-xs font-medium text-gray-700">
+                    <label className="block text-xs font-medium text-gray-700 dark:text-neutral-300">
                       Project Title *
                     </label>
                     <input
@@ -830,12 +857,12 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
                       value={form.title}
                       onChange={(e) => setForm({ ...form, title: e.target.value })}
                       placeholder="e.g. CloudVault Storage"
-                      className="w-full rounded-lg border border-gray-300 px-3 py-1.5 text-sm text-gray-900 focus:border-blue-500 focus:outline-none"
+                      className={INPUT_CLASS}
                     />
                   </div>
 
                   <div className="space-y-1">
-                    <label className="block text-xs font-medium text-gray-700">
+                    <label className="block text-xs font-medium text-gray-700 dark:text-neutral-300">
                       Slug (optional, auto-generated)
                     </label>
                     <input
@@ -843,23 +870,25 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
                       value={form.slug}
                       onChange={(e) => setForm({ ...form, slug: e.target.value })}
                       placeholder="cloudvault-storage"
-                      className="w-full rounded-lg border border-gray-300 px-3 py-1.5 text-sm text-gray-900 focus:border-blue-500 focus:outline-none"
+                      className={INPUT_CLASS}
                     />
                   </div>
 
                   <div className="space-y-1 sm:col-span-2">
-                    <label className="block text-xs font-medium text-gray-700">Short Summary</label>
+                    <label className="block text-xs font-medium text-gray-700 dark:text-neutral-300">
+                      Short Summary
+                    </label>
                     <input
                       type="text"
                       value={form.summary}
                       onChange={(e) => setForm({ ...form, summary: e.target.value })}
                       placeholder="Brief subtitle displayed in the Text viewer"
-                      className="w-full rounded-lg border border-gray-300 px-3 py-1.5 text-sm text-gray-900 focus:border-blue-500 focus:outline-none"
+                      className={INPUT_CLASS}
                     />
                   </div>
 
                   <div className="space-y-1 sm:col-span-2">
-                    <label className="block text-xs font-medium text-gray-700">
+                    <label className="block text-xs font-medium text-gray-700 dark:text-neutral-300">
                       Description Paragraphs (one paragraph per line)
                     </label>
                     <textarea
@@ -867,12 +896,12 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
                       value={form.description}
                       onChange={(e) => setForm({ ...form, description: e.target.value })}
                       placeholder="Line 1: What problem it solves...&#10;Line 2: Key features & tech stack..."
-                      className="w-full rounded-lg border border-gray-300 px-3 py-1.5 text-sm text-gray-900 focus:border-blue-500 focus:outline-none"
+                      className={INPUT_CLASS}
                     />
                   </div>
 
                   <div className="space-y-1 sm:col-span-2">
-                    <label className="block text-xs font-medium text-gray-700">
+                    <label className="block text-xs font-medium text-gray-700 dark:text-neutral-300">
                       Tech Stack (comma separated)
                     </label>
                     <input
@@ -880,34 +909,38 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
                       value={form.techStack}
                       onChange={(e) => setForm({ ...form, techStack: e.target.value })}
                       placeholder="React, Node.js, Express, Prisma, Neon"
-                      className="w-full rounded-lg border border-gray-300 px-3 py-1.5 text-sm text-gray-900 focus:border-blue-500 focus:outline-none"
+                      className={INPUT_CLASS}
                     />
                   </div>
 
                   <div className="space-y-1">
-                    <label className="block text-xs font-medium text-gray-700">Live URL</label>
+                    <label className="block text-xs font-medium text-gray-700 dark:text-neutral-300">
+                      Live URL
+                    </label>
                     <input
                       type="text"
                       value={form.liveUrl}
                       onChange={(e) => setForm({ ...form, liveUrl: e.target.value })}
                       placeholder="https://myproject.vercel.app"
-                      className="w-full rounded-lg border border-gray-300 px-3 py-1.5 text-sm text-gray-900 focus:border-blue-500 focus:outline-none"
+                      className={INPUT_CLASS}
                     />
                   </div>
 
                   <div className="space-y-1">
-                    <label className="block text-xs font-medium text-gray-700">GitHub URL</label>
+                    <label className="block text-xs font-medium text-gray-700 dark:text-neutral-300">
+                      GitHub URL
+                    </label>
                     <input
                       type="text"
                       value={form.githubUrl}
                       onChange={(e) => setForm({ ...form, githubUrl: e.target.value })}
                       placeholder="https://github.com/Abir-dev/repo"
-                      className="w-full rounded-lg border border-gray-300 px-3 py-1.5 text-sm text-gray-900 focus:border-blue-500 focus:outline-none"
+                      className={INPUT_CLASS}
                     />
                   </div>
 
                   <div className="space-y-1">
-                    <label className="block text-xs font-medium text-gray-700">
+                    <label className="block text-xs font-medium text-gray-700 dark:text-neutral-300">
                       Preview Image URL
                     </label>
                     <input
@@ -915,7 +948,7 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
                       value={form.imageUrl}
                       onChange={(e) => setForm({ ...form, imageUrl: e.target.value })}
                       placeholder="/images/project-1.png or https://..."
-                      className="w-full rounded-lg border border-gray-300 px-3 py-1.5 text-sm text-gray-900 focus:border-blue-500 focus:outline-none"
+                      className={INPUT_CLASS}
                     />
                     <div className="flex flex-wrap gap-1.5 pt-1">
                       {IMAGE_PRESETS.map((preset) => (
@@ -923,7 +956,7 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
                           key={preset.value}
                           type="button"
                           onClick={() => setForm({ ...form, imageUrl: preset.value })}
-                          className="rounded bg-gray-100 px-2 py-0.5 text-[11px] text-gray-600 hover:bg-gray-200 cursor-pointer"
+                          className="rounded bg-gray-100 dark:bg-white/10 px-2 py-0.5 text-[11px] text-gray-600 dark:text-neutral-300 hover:bg-gray-200 dark:hover:bg-white/20 cursor-pointer"
                         >
                           {preset.label}
                         </button>
@@ -932,7 +965,7 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
                   </div>
 
                   <div className="space-y-1">
-                    <label className="block text-xs font-medium text-gray-700">
+                    <label className="block text-xs font-medium text-gray-700 dark:text-neutral-300">
                       Figma / Design URL
                     </label>
                     <input
@@ -940,18 +973,18 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
                       value={form.designUrl}
                       onChange={(e) => setForm({ ...form, designUrl: e.target.value })}
                       placeholder="https://figma.com/file/..."
-                      className="w-full rounded-lg border border-gray-300 px-3 py-1.5 text-sm text-gray-900 focus:border-blue-500 focus:outline-none"
+                      className={INPUT_CLASS}
                     />
                   </div>
 
                   <div className="space-y-1">
-                    <label className="block text-xs font-medium text-gray-700">
+                    <label className="block text-xs font-medium text-gray-700 dark:text-neutral-300">
                       Desktop Folder Position
                     </label>
                     <select
                       value={form.windowPosition}
                       onChange={(e) => setForm({ ...form, windowPosition: e.target.value })}
-                      className="w-full rounded-lg border border-gray-300 px-2.5 py-1.5 text-sm text-gray-900 bg-white focus:border-blue-500 focus:outline-none"
+                      className={INPUT_CLASS}
                     >
                       {DESKTOP_POSITION_PRESETS.map((preset) => (
                         <option key={preset.value} value={preset.value}>
@@ -962,13 +995,13 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
                   </div>
 
                   <div className="space-y-1">
-                    <label className="block text-xs font-medium text-gray-700">
+                    <label className="block text-xs font-medium text-gray-700 dark:text-neutral-300">
                       Finder Grid Position
                     </label>
                     <select
                       value={form.finderPosition}
                       onChange={(e) => setForm({ ...form, finderPosition: e.target.value })}
-                      className="w-full rounded-lg border border-gray-300 px-2.5 py-1.5 text-sm text-gray-900 bg-white focus:border-blue-500 focus:outline-none"
+                      className={INPUT_CLASS}
                     >
                       {FINDER_POSITION_PRESETS.map((preset) => (
                         <option key={preset.value} value={preset.value}>
@@ -979,34 +1012,34 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-gray-100">
+                <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-gray-100 dark:border-white/10">
                   <div className="flex items-center gap-4">
-                    <label className="flex items-center gap-1.5 text-xs text-gray-700 cursor-pointer">
+                    <label className="flex items-center gap-1.5 text-xs text-gray-700 dark:text-neutral-300 cursor-pointer">
                       <input
                         type="checkbox"
                         checked={form.isPublished}
                         onChange={(e) => setForm({ ...form, isPublished: e.target.checked })}
-                        className="rounded border-gray-300"
+                        className="rounded border-gray-300 dark:border-white/20"
                       />
                       Published
                     </label>
-                    <label className="flex items-center gap-1.5 text-xs text-gray-700 cursor-pointer">
+                    <label className="flex items-center gap-1.5 text-xs text-gray-700 dark:text-neutral-300 cursor-pointer">
                       <input
                         type="checkbox"
                         checked={form.featured}
                         onChange={(e) => setForm({ ...form, featured: e.target.checked })}
-                        className="rounded border-gray-300"
+                        className="rounded border-gray-300 dark:border-white/20"
                       />
                       Featured
                     </label>
-                    <label className="flex items-center gap-1.5 text-xs text-gray-700">
+                    <label className="flex items-center gap-1.5 text-xs text-gray-700 dark:text-neutral-300">
                       Order:
                       <input
                         type="number"
                         min={0}
                         value={form.sortOrder}
                         onChange={(e) => setForm({ ...form, sortOrder: e.target.value })}
-                        className="w-16 rounded border border-gray-300 px-2 py-0.5 text-xs"
+                        className="w-16 rounded border border-gray-300 dark:border-white/15 bg-white dark:bg-[#2c2c2e] px-2 py-0.5 text-xs text-gray-900 dark:text-neutral-100"
                       />
                     </label>
                   </div>
@@ -1023,18 +1056,19 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
               </form>
             )}
 
-            {/* TAB 3: ACCOUNT & SECURITY */}
             {activeTab === 'security' && (
               <form onSubmit={handlePasswordSubmit} className="max-w-md space-y-4">
                 <div>
-                  <h3 className="text-base font-semibold text-gray-900">Account &amp; Security</h3>
-                  <p className="text-xs text-gray-500">
+                  <h3 className="text-base font-semibold text-gray-900 dark:text-neutral-100">
+                    Account &amp; Security
+                  </h3>
+                  <p className="text-xs text-gray-500 dark:text-neutral-400">
                     Update your Neon DB admin password via <code>PATCH /api/auth/password</code>.
                   </p>
                 </div>
 
                 <div className="space-y-1">
-                  <label className="block text-xs font-medium text-gray-700">
+                  <label className="block text-xs font-medium text-gray-700 dark:text-neutral-300">
                     Current Password
                   </label>
                   <input
@@ -1045,12 +1079,12 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
                     onChange={(e) =>
                       setPasswordForm({ ...passwordForm, currentPassword: e.target.value })
                     }
-                    className="w-full rounded-lg border border-gray-300 px-3 py-1.5 text-sm text-gray-900 focus:border-blue-500 focus:outline-none"
+                    className={INPUT_CLASS}
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="block text-xs font-medium text-gray-700">
+                  <label className="block text-xs font-medium text-gray-700 dark:text-neutral-300">
                     New Password (min 8 chars)
                   </label>
                   <input
@@ -1061,12 +1095,12 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
                     onChange={(e) =>
                       setPasswordForm({ ...passwordForm, newPassword: e.target.value })
                     }
-                    className="w-full rounded-lg border border-gray-300 px-3 py-1.5 text-sm text-gray-900 focus:border-blue-500 focus:outline-none"
+                    className={INPUT_CLASS}
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="block text-xs font-medium text-gray-700">
+                  <label className="block text-xs font-medium text-gray-700 dark:text-neutral-300">
                     Confirm New Password
                   </label>
                   <input
@@ -1077,7 +1111,7 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
                     onChange={(e) =>
                       setPasswordForm({ ...passwordForm, confirmPassword: e.target.value })
                     }
-                    className="w-full rounded-lg border border-gray-300 px-3 py-1.5 text-sm text-gray-900 focus:border-blue-500 focus:outline-none"
+                    className={INPUT_CLASS}
                   />
                 </div>
 
@@ -1092,12 +1126,13 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
               </form>
             )}
 
-            {/* TAB 4: LIVE API TESTER */}
             {activeTab === 'tester' && (
               <div className="space-y-4">
                 <div>
-                  <h3 className="text-base font-semibold text-gray-900">REST API Inspector</h3>
-                  <p className="text-xs text-gray-500">
+                  <h3 className="text-base font-semibold text-gray-900 dark:text-neutral-100">
+                    REST API Inspector
+                  </h3>
+                  <p className="text-xs text-gray-500 dark:text-neutral-400">
                     Run live requests against your Express + Prisma + Neon backend and inspect the
                     JSON payload.
                   </p>
@@ -1108,7 +1143,7 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
                     type="button"
                     disabled={isTestingEndpoint}
                     onClick={() => runApiTest('GET /api/health', () => healthApi.check())}
-                    className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-medium text-gray-800 hover:bg-gray-100 cursor-pointer"
+                    className="rounded-lg border border-gray-200 dark:border-white/15 bg-gray-50 dark:bg-white/10 px-3 py-1.5 text-xs font-medium text-gray-800 dark:text-neutral-200 hover:bg-gray-100 dark:hover:bg-white/15 cursor-pointer"
                   >
                     GET /api/health
                   </button>
@@ -1116,7 +1151,7 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
                     type="button"
                     disabled={isTestingEndpoint}
                     onClick={() => runApiTest('GET /api/auth/me', () => authApi.me())}
-                    className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-medium text-gray-800 hover:bg-gray-100 cursor-pointer"
+                    className="rounded-lg border border-gray-200 dark:border-white/15 bg-gray-50 dark:bg-white/10 px-3 py-1.5 text-xs font-medium text-gray-800 dark:text-neutral-200 hover:bg-gray-100 dark:hover:bg-white/15 cursor-pointer"
                   >
                     GET /api/auth/me
                   </button>
@@ -1126,7 +1161,7 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
                     onClick={() =>
                       runApiTest('GET /api/projects', () => projectApi.getPublicProjects())
                     }
-                    className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-medium text-gray-800 hover:bg-gray-100 cursor-pointer"
+                    className="rounded-lg border border-gray-200 dark:border-white/15 bg-gray-50 dark:bg-white/10 px-3 py-1.5 text-xs font-medium text-gray-800 dark:text-neutral-200 hover:bg-gray-100 dark:hover:bg-white/15 cursor-pointer"
                   >
                     GET /api/projects
                   </button>
@@ -1136,14 +1171,14 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
                     onClick={() =>
                       runApiTest('GET /api/projects/admin', () => projectApi.getAdminProjects())
                     }
-                    className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-medium text-gray-800 hover:bg-gray-100 cursor-pointer"
+                    className="rounded-lg border border-gray-200 dark:border-white/15 bg-gray-50 dark:bg-white/10 px-3 py-1.5 text-xs font-medium text-gray-800 dark:text-neutral-200 hover:bg-gray-100 dark:hover:bg-white/15 cursor-pointer"
                   >
                     GET /api/projects/admin
                   </button>
                 </div>
 
                 {apiTesterOutput ? (
-                  <div className="rounded-xl border border-gray-200 bg-gray-950 text-gray-100 overflow-hidden">
+                  <div className="rounded-xl border border-gray-200 dark:border-white/10 bg-gray-950 text-gray-100 overflow-hidden">
                     <div className="flex items-center justify-between px-3.5 py-2 bg-gray-900 border-b border-gray-800 text-xs">
                       <span className="font-mono font-medium">{apiTesterOutput.label}</span>
                       <span
@@ -1162,7 +1197,7 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
                     </pre>
                   </div>
                 ) : (
-                  <div className="rounded-xl border border-dashed border-gray-300 p-8 text-center text-xs text-gray-500">
+                  <div className="rounded-xl border border-dashed border-gray-300 dark:border-white/15 p-8 text-center text-xs text-gray-500 dark:text-neutral-400">
                     Click any endpoint button above to test the live Express + Neon DB response.
                   </div>
                 )}
@@ -1171,8 +1206,7 @@ const AdminDashboard = ({ user, onLogout, onRefreshHealth }) => {
           </div>
         </div>
 
-        {/* Bottom macOS Status Bar */}
-        <div className="bg-gray-50 border-t border-gray-200 px-4 py-1.5 flex items-center justify-between text-[11px] text-gray-500">
+        <div className="bg-gray-50 dark:bg-[#252528] border-t border-gray-200 dark:border-white/10 px-4 py-1.5 flex items-center justify-between text-[11px] text-gray-500 dark:text-neutral-400">
           <span className="font-mono truncate">{lastApiCall}</span>
           <span>Neon PostgreSQL • Prisma ORM</span>
         </div>
